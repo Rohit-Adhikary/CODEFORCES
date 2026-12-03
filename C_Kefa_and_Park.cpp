@@ -44,32 +44,24 @@ vll prime_divisor(ll n){
     return d;
 }
 
-int n,m,ans = 0;
+ll n,m,ans = 0;
 vll adj[100005];
-vll a(100005);
-void dfs(ll node, ll parent, ll cnt){
-    if(a[node] == 1) cnt++;
-    else cnt = 0;
 
-    if(cnt > m) return;
-    if(node != 1 and sz(adj[node]) == 1){
-        ans++;
-        return;
-    }
-    
-    for(auto child : adj[node]){
-        if(child != parent) dfs(child,node,cnt);
+void dfs(ll node,ll depth){
+    ans = max(ans, depth);
+    for(auto child: adj[node]){
+        dfs(child, depth + 1);
     }
 }
 void Rohit_Adhikari(){
     cin >> n >> m;
-    FOR(i,1,n+1) cin >> a[i];
-    FOR(i,0,n-1){
-        ll u,v; cin >> u >> v;
-        adj[u].pb(v);
-        adj[v].pb(u);
+    vll root;
+    FOR(i,1,n+1){
+        ll p; cin >> p;
+        if(p == -1) root.pb(i);
+        else adj[p].pb(i);
     }
-    dfs(1, 0, 0);
+    for(auto r: root) dfs(r,1);
     cout << ans << endl;
 }
 int main(){

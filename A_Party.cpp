@@ -15,12 +15,12 @@ using pll = pair<ll,ll>;
 #define pb push_back
 #define eb emplace_back
 #define sz(x) (int)(x).size()
-#define ya cout <<"YES" << endl;
-#define na cout <<"NO" << endl;
+#define ya cout <<"YES" << endl
+#define na cout <<"NO" << endl
 #define fast ios::sync_with_stdio(false);cin.tie(nullptr);
 const int MOD = 1e9 + 7;
 const int INF = 1e9;
-const int DFS = 1e5 + 5;
+
 vll seive(ll n){
     if(n<2)return{};
     vector<bool> i_p(n+1,true);
@@ -43,33 +43,32 @@ vll prime_divisor(ll n){
     if(n>1)d.pb(n);
     return d;
 }
+
 vll adj[100005];
 vector<bool> vis(100005,false);
+ll ans = 0;
 
-void dfs(int node){
-    vis[node] = true;
-    cout << node <<" ";
+void dfs(ll node, ll depth){
+    ans = max(ans, depth);
     for(auto child: adj[node]){
-        if(!vis[child]){
-            dfs(child);
-        }
+        dfs(child, depth + 1);
     }
 }
 void Rohit_Adhikari(){
-    ll n; cin >> n; vll p(n+1,0);
-    FOR(i,1,n+1) cin >>  p[i];
-    FOR(i,1,n){
-        if(p[i] == -1) adj[0].pb(i);
-        else adj[p[i]].pb(i);
-        adj[i].pb(p[i]);
+    ll n; cin >> n;
+    vll root;
+    FOR(i,1,n+1){
+        ll p; cin >> p;
+        if(p == -1) root.pb(i);
+        else adj[p].pb(i);
     }
-
+    for(auto r: root) dfs(r,1);
+    cout << ans << endl;
 }
 int main(){
     fast
     auto suru = clock();
-    int t; cin >> t;
-    while(t--) Rohit_Adhikari();
+    Rohit_Adhikari();
     auto ses = clock();
     //TIME
     

@@ -45,27 +45,25 @@ vll prime_divisor(ll n){
 }
 vll adj[100005];
 bool b = false;
-vll travel; vll vis(100005,false);
+ll t;
+vll travel;
 void dfs(ll node){
-    vis[node] = true;
-    travel.pb(node);
+    if(node == t){
+        b = true;
+        return;
+    }
     for(auto child: adj[node]){
-        if(!vis[child]){
-            dfs(child);
-        }
+        dfs(child);
     }
 }
 void Rohit_Adhikari(){
-    ll n, t; cin >> n >> t;
+    ll n; cin >> n >> t;
     ll a; FOR(i,1,n){
         cin >> a;
         adj[i].pb(i+a);
     }
     dfs(1);
-    for(auto &i: travel) if(i == t){
-        ya return;
-    }
-    na
+    if(b)ya else na
 }
 int main(){
     fast

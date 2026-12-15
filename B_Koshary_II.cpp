@@ -51,7 +51,7 @@ void Rohit_Adhikari(){
     ll min_dis = (3*k-1)/2;
     if((3*k-1) % 2 != 0) min_dis++; 
 
-    //cerr << min_dis << " " <<  max_dis << endl;
+    cerr << min_dis << " " <<  max_dis << endl;
     if(x >= min_dis and x <= max_dis) ya else na
 
 }

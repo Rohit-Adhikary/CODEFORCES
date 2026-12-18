@@ -8,7 +8,8 @@ using pll = pair<ll,ll>;
 #define rall(x) x.rbegin(),x.rend()
 #define vmax(x) *(max_element(all(x)))
 #define vmin(x) *(min_element(all(x)))
-#define ceil_div(a,b) (a+b-1)/b
+#define vsum(x) (ll)accumulate(all(x),0ll)
+#define ceil_div(a,b) (((a)+(b)-1)/(b))
 #define TIME cerr << "Time: " << 1.0*(ses-suru)/CLOCKS_PER_SEC<< "s\n";
 #define fi first
 #define se second
@@ -17,6 +18,7 @@ using pll = pair<ll,ll>;
 #define sz(x) (int)(x).size()
 #define ya cout <<"YES" << endl;
 #define na cout <<"NO" << endl;
+#define nl "\n"
 #define fast ios::sync_with_stdio(false);cin.tie(nullptr);
 const int MOD = 1e9 + 7;
 const int INF = 1e9;
@@ -33,6 +35,18 @@ vll seive(ll n){
     vll p;FOR(i,2,n+1)if(i_p[i])p.pb(i);
     return p;
 }
+vll divisor(ll n){
+    vll d;
+    for(ll i = 2; i*i<= n; i++){
+        if(n % i == 0){
+            d.pb(i);
+            if(i != n/i){
+                d.pb(n/i);
+            }
+        }
+    }
+    return d;
+}
 vll prime_divisor(ll n){
     vll d;
     for(ll i=2;i*i<=n;i++){
@@ -43,84 +57,61 @@ vll prime_divisor(ll n){
     if(n>1)d.pb(n);
     return d;
 }
+
 vector<pll> p;
-vll r;
+vll v;
 void Check(ll suru, ll ses, vll &a){
-    map<ll,ll> m,x,y; bool flag = false; ll idxBegin= 0, idxEnd = 0;
-    ll negCnt = 0;
+    pll neg(-1,-1); unordered_map<ll,ll> m, left,right;
+    ll negCnt = 0; bool b = true;
     FOR(i,suru+1,ses){
-        m[a[i]]++;
+        if(a[i] < 0 and b){
+            neg.fi = i;
+            b = false;
+        }
         if(a[i] < 0){
-            flag = true;
-            const ll index = i;
-            idxBegin = index;
+            neg.se = i;
             negCnt++;
         }
-        if(!flag){
-            x[a[i]]++;
-        }
-        if(a[i] < 0) idxEnd = i;
+        m[a[i]]++;
     }
-    FOR(i,idxEnd+1,ses) y[a[i]]++;
-    cerr <<"suru: " << suru << "  ses: " << ses << endl;
-    cerr <<"idx begin: " << idxBegin <<"\nidx end: " <<  idxEnd << endl; 
-    cerr <<"--------------------------\n";
-    cerr << x[-2] <<" " << x[2] << endl;
-    cerr << y[-2] <<" " << y[2] << endl;
-    cerr <<"--------------------------\n";
+    if(negCnt % 2 == 0){
+        p.emplace_back(suru+1,sz(a)-ses);
+        v.pb(m[2]+m[-2]);
+        return;
+    }
 
-    if((m[-2]+m[-1]) % 2 == 1){
-        if(x[2]+x[-2] > y[2]+y[-2]){
-            p.emplace_back(0,(ses-1)-idxEnd+1);
-            r.pb(x[2]+x[-2]);
-        }else if(x[2]+x[-2] == y[2]+y[-2]){
-            if(abs(a[idxBegin]) < abs(a[idxEnd])){
-                p.emplace_back()
-            }
-        }
-        else{
-            p.emplace_back(idxBegin-(suru+1)+1,0);
-            r.pb(y[2]+ y[-2]);
-        }
-    }else{
-        p.emplace_back(suru+1, sz(a)-(ses));
-        r.pb(m[2]+m[-2]);
-    }
-}
-void vprint(vll &v){
-    FOR(i,0,sz(v)) cout << v[i] <<" ";
-    cout << endl;
+    FOR(i,suru+1,neg.fi+1) left[a[i]]++;
+    FOR(i,neg.se,ses) right[a[i]]++;
+
+    ll rem1 = (m[2]+m[-2]) - (left[2]+left[-2]);
+    ll rem2 = (m[2]+m[-2]) - (right[2]+right[-2]);
+
+    if(rem1 > rem2){ p.emplace_back(neg.fi+1,sz(a)-ses); v.pb(rem1);}
+    else {p.emplace_back(suru+1,sz(a)-neg.se); v.pb(rem2);}
+    
 }
 void Rohit_Adhikari(){
-    ll n; cin >> n; vll a(n,0);
-    vll zero, neg, pos;
-    zero.pb(-1); 
+    p.clear(); v.clear();
+    ll n; cin >> n; vll a(n); vll z;
+    z.pb(-1);
     FOR(i,0,n){
         cin >> a[i];
-        if(a[i] == 0) zero.pb(i);
-        else if(a[i] < 0) neg.pb(i);
-        else pos.pb(i);
+        if(a[i] == 0) z.pb(i);
     }
-    vll x = a, y = a;
-    zero.pb(n);
-    FOR(i,1,sz(zero)){
-        Check(zero[i-1], zero[i], a);
+    z.pb(n);
+
+    FOR(i,1,sz(z)){
+        Check(z[i-1], z[i], a);
     }
-    ll before = 0, idx = -1;
-    FOR(i,0,sz(r)){
-        if(r[i] > before){
+    ll val = v[0], idx = 0;
+    FOR(i,0,sz(v)){
+        if(v[i] > val){
             idx = i;
+            val = v[i];
         }
     }
-    cout << p[idx].fi <<" "<< p[idx].se << "\n";
 
-
-
-    
-
-
-
-
+    cout << p[idx].fi <<" " << p[idx].se << nl;
 }
 int main(){
     fast

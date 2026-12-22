@@ -59,7 +59,7 @@ vll prime_divisor(ll n){
 }
 
 ll coin(){
-
+    
 }
 void Rohit_Adhikari(){
     ll n,x; cin >> n >> x;

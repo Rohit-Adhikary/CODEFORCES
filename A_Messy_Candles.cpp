@@ -61,7 +61,7 @@ vll prime_divisor(ll n){
 void Rohit_Adhikari(){
     ll n; cin >> n; ll p = 1 << n;
     vll a(p+1,0); FOR(i,1,p+1) cin >> a[i];
-    cout << (1 << 20) << endl;
+    
     
 }
 int main(){

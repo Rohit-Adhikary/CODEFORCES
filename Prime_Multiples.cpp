@@ -1,56 +1,78 @@
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
 using ll = long long;
-using ull = unsigned long long;
-using ld = long double;
-using pii = pair<int,int>;
+using vll = vector<ll>;
 using pll = pair<ll,ll>;
-using vi = vector<int>;
-using vll = vector<long long>;
-#define FOR(i, a, b) for(ll i = (a); i< (b); i++)
-#define RFOR(i, a, b) for(ll i = (b)-1; i >= (a); i--)
+#define FOR(i,a,b) for(ll i=(a);i<(b);i++)
 #define all(x) x.begin(),x.end()
 #define rall(x) x.rbegin(),x.rend()
 #define vmax(x) *(max_element(all(x)))
-#define fast ios::sync_with_stdio(false);cin.tie(nullptr)
 #define vmin(x) *(min_element(all(x)))
 #define vsum(x) (ll)accumulate(all(x),0ll)
-#define popcnt(x) (ll)(__builtin_popcount(x))
-#define ceil_div(a,b) (a+b-1)/b
-#define MAX LLONG_MAX
+#define ceil_div(a,b) (((a)+(b)-1)/(b))
+#define TIME cerr << "Time: " << 1.0*(ses-suru)/CLOCKS_PER_SEC<< "s\n";
 #define fi first
 #define se second
 #define pb push_back
 #define eb emplace_back
 #define sz(x) (int)(x).size()
-#define mod 1e9 + 7
+#define ya cout <<"YES" << endl;
+#define na cout <<"NO" << endl;
+#define nl "\n"
+#define fast ios::sync_with_stdio(false);cin.tie(nullptr);
+const int MOD = 1e9 + 7;
+const int INF = 1e9;
 
-void Solve(){
-    ll n, k; cin >> n >> k;
-    vll v(k); FOR(i,0,k) cin >> v[i];
-    sort(all(v));
-    ll ans = 0, cnt = 0;
-    FOR(i,0,k) ans += n/v[i];
-    
-    FOR(i,0,k){
-        ll x = n/v[i];
-        auto it = lower_bound(all(v), x);
-        if(it != v.begin()){
-            ll idx = it - v.begin();
-            cnt += idx + 1;
+vll seive(ll n){
+    if(n<2)return{};
+    vector<bool> i_p(n+1,true);
+    i_p[0]=i_p[1]=false;
+    for(ll i=2;i*i<=n;i++){
+        if(i_p[i]){
+            for(ll j=i*i;j<=n;j+=i)i_p[j]=false;
         }
     }
-    cout << ans << endl;
-
-    
+    vll p;FOR(i,2,n+1)if(i_p[i])p.pb(i);
+    return p;
 }
-int main() {
-    fast;
-    
-    auto start_time = clock();
-    Solve();
-    auto end_time = clock();
-    //cerr << "Time: " << 1.0 * (end_time - start_time) / CLOCKS_PER_SEC << "s\n";
+vll prime_divisor(ll n){
+    vll d;
+    for(ll i=2;i*i<=n;i++){
+        if(n%i==0){
+            d.pb(i);while(n%i==0)n/=i;
+        }
+    }
+    if(n>1)d.pb(n);
+    return d;
+}
+
+vll divisor(ll n){
+    vll d;
+    for(ll i = 2; i*i<= n; i++){
+        if(n % i == 0){
+            d.pb(i);
+            if(i != n/i){
+                d.pb(n/i);
+            }
+        }
+    }
+    return d;
+}
+
+void Rohit_Adhikari(){
+    ll n, k; cin >> n >> k;
+    vll a(k,0); FOR(i,0,k) cin >> a[i];
+    sort(all(a));
+    FOR(i,0,k){
+        
+    }
+}
+int main(){
+    fast
+    auto suru = clock();
+    Rohit_Adhikari();
+    auto ses = clock();
+    //TIME
     
     return 0;
 }

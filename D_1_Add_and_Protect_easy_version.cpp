@@ -64,9 +64,8 @@ void Rohit_Adhikari(){
     ll sum = vsum(a);
     ll g = gcd(n-1, m);
     ll max_sum = n*(m-1);
-
     cout << sum + ((max_sum - sum)/ g)*g << nl;
-
+    
 }
 int main(){
     fast

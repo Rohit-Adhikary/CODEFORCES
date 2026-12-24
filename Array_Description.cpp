@@ -61,7 +61,8 @@ vll divisor(ll n){
 
 void Rohit_Adhikari(){
     ll n, m; cin >> n >> m;
-    vll x(n,0); FOR(i,0,n) cin >> m[i];
+    vll x(n,0); FOR(i,0,n) cin >> x[i];
+    
 }
 int main(){
     fast

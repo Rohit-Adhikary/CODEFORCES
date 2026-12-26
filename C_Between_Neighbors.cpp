@@ -64,14 +64,13 @@ void Rohit_Adhikari(){
     vll X;
     while(q--){
         ll op; cin >> op;
-        if(op == 1){
             ll p, v; cin >> p >> v;
             a[p] = v;
-        }else{
+        
             ll x;
             cin >> x;
             X.pb(x);
-        }
+        
     }
     vll ans(sz(X),-1);
     set<pair<ll,ll>> st;
@@ -89,6 +88,7 @@ void Rohit_Adhikari(){
     }
 
     for(auto &i:ans) cout << i << nl;
+
 }
 int main(){
     fast

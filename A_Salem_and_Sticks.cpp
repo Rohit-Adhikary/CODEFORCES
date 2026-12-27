@@ -58,39 +58,51 @@ vll divisor(ll n){
     }
     return d;
 }
-ll getCost(const vll &a, ll avg){
-    ll cost = 0;
-    for(auto &i: a){
-        if(abs(i-avg) > 1) cost += (abs(i-avg)-1);
-        // cerr << cost <<" ";
+long double Check(const vll &a, long double x){
+    long double cost = 0.0;
+    for(auto &i : a){
+        long double newCost = abs((long double)i-x);
+        if(newCost > 1.0) cost += (newCost - 1);
     }
-    // cerr << "avg: " << avg << nl;
-    // cerr << "cost: " <<cost << nl;
+    return cost;
+}
+
+ll Cost(const vll &a, ll x){
+    ll cost = 0;
+    for(auto &i : a){
+        ll newCost = abs(i-x);
+        if(newCost > 1) cost += (newCost - 1);
+    }
     return cost;
 }
 void Rohit_Adhikari(){
-    ll n; cin >> n; vll a(n,0);
-    FOR(i,0,n) cin >> a[i];
-    ll sum = vsum(a);
-    ll avg = ceil_div(sum,n);
-    // ll adhikari = avg - 2;
-    ll beg = 1;
-    ll end = min(100LL, avg+99);
-    ll cost = LLONG_MAX;
-    ll tt = 0;
-    // ll c1 = getCost(a,avg+1);
-    // ll c = getCost(a,avg);
-    // ll c2 = getCost(a,beg);
-    FOR(i,beg,end){
-        ll newCost = getCost(a,i);
-        if(cost > newCost){
-            cost = newCost;
-            tt = i;
-        }
-        cerr << "avg:" << i << "cost: " << newCost << nl;
+    ll n; cin >> n;
+    vll a(n); FOR(i,0,n) cin >> a[i];
+
+    long double step = 1e18;
+    long double x = 1.0;
+    while(1e-18 < step){
+        long double currError = Check(a,x);
+        long double rightError = Check(a,x+step);
+        long double leftError = Check(a,x-step);
+
+        if(rightError < currError and rightError <= leftError) x += step;
+        else if(leftError < currError) x -= step;
+        else step /= 2.0;
     }
-    // if(tt == 0) tt = 1;
-    cout << tt <<" " << cost << nl;
+    ll x1 =(ll)ceil(x);
+    ll x2 = x1 - 1;
+    ll x3 = x1 + 1;
+    ll cost1 = Cost(a,x1);
+    ll cost2 = Cost(a,x2);
+    ll cost3 = Cost(a,x3);
+
+    if(cost1 <= cost2 and cost1 <= cost3) cout << x1 << " " << cost1 << nl;
+    else if(cost2 <= cost1 and cost2 <= cost3) cout << x2 <<" " << cost2 << nl;
+    else cout << x3 <<" " << cost3 << nl;
+
+    // long double cost = Check(a,x);
+    // cout << x <<" " << cost << nl;
 
 }
 int main(){
